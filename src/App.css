@@ -1,0 +1,207 @@
+/* Reset + base */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Georgia", "Playfair Display", serif;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(34, 34, 34, 0.9), transparent 12%),
+    linear-gradient(135deg, #0b0b0b 0%, #171717 100%);
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+/* App root */
+.app-root {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Curtains (cover whole screen initially) */
+.curtain {
+  position: fixed;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  z-index: 60;
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.curtain-left {
+  left: 0;
+  background: linear-gradient(180deg, #4a0f0f 0%, #2a0a0a 60%, #000 100%);
+}
+
+.curtain-right {
+  right: 0;
+  background: linear-gradient(180deg, #4a0f0f 0%, #2a0a0a 60%, #000 100%);
+}
+
+/* Center area (content) — perfectly centered */
+.center-area {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 40;
+  /* behind curtains while closed (curtains z=60) */
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  pointer-events: none;
+  /* avoid accidental clicks during animation */
+}
+
+/* Message text */
+.message {
+  pointer-events: none;
+  text-align: center;
+  width: min(92%, 1100px);
+  color: #fff;
+  margin: 0;
+  padding: 6px 14px;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0.6px;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 18px rgba(212, 175, 55, 0.06);
+  /* responsive large text */
+  font-size: clamp(28px, 7.5vw, 64px);
+}
+
+/* Butterfly wrapper + SVG sizing */
+.butterfly-wrap {
+  position: absolute;
+  top: 18vh;
+  left: -12vw;
+  z-index: 50;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.butterfly-svg {
+  width: clamp(50px, 7.5vw, 100px);
+  height: auto;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
+  display: block;
+}
+
+/* Invite card (centered) */
+.invite-card {
+  pointer-events: auto;
+  z-index: 70;
+  width: min(440px, 92%);
+  background: linear-gradient(180deg, rgba(18, 18, 18, 0.95), rgba(12, 12, 12, 0.95));
+  border-radius: 18px;
+  padding: 2.2rem;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.6),
+    0 2px 8px rgba(212, 175, 55, 0.06);
+  border: 1px solid rgba(212, 175, 55, 0.12);
+  text-align: center;
+}
+
+/* Invite card typography */
+.invite-title {
+  margin: 0 0 0.6rem 0;
+  color: #d4af37;
+  font-size: clamp(20px, 3.6vw, 28px);
+  letter-spacing: 0.8px;
+}
+
+.invite-sub {
+  margin: 0 0 1.0rem 0;
+  color: #f3efe6;
+  font-size: clamp(14px, 2.2vw, 16px);
+  opacity: 0.95;
+}
+
+/* Details */
+.invite-details {
+  margin-top: 12px;
+  color: #f3efe6;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: left;
+  display: grid;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+/* RSVP button */
+.rsvp-btn {
+  display: inline-block;
+  margin: 0 auto;
+  padding: 12px 22px;
+  background: linear-gradient(180deg, #d4af37, #b8860b);
+  color: #111;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(212, 175, 55, 0.12);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.rsvp-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(212, 175, 55, 0.18);
+}
+
+/* small-screen polish */
+@media (max-width: 520px) {
+  .invite-details {
+    font-size: 14px;
+  }
+
+  .message {
+    font-size: 2.5rem;
+    /* bigger & wider */
+    font-weight: 700;
+    text-align: center;
+    color: #ff4d6d;
+    /* cool neon pink */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from {
+      text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d, 0 0 30px #ff006a;
+    }
+
+    to {
+      text-shadow: 0 0 15px #ff80a1, 0 0 25px #ff1a75, 0 0 40px #ff3399;
+    }
+  }
+
+  .star {
+    position: absolute;
+    font-size: 1.5rem;
+    color: gold;
+    pointer-events: none;
+  }
+
+
+  .butterfly-svg {
+    width: clamp(100px, 14vw, 180px);
+    /* larger size range */
+    height: auto;
+  }
+
+}
